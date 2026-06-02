@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Dự Đoán Sinh Con - Cung Đình Thanh</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif cho Tiêu đề) và Inter (Sans-serif cho Văn bản) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome cho Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Cấu hình Tailwind Color -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'imperial-red': '#991b1b', // Đỏ đô
+                        'imperial-gold': '#d4af37', // Vàng kim
+                        'imperial-blue': '#1e3a8a', // Xanh dương đậm
+                        'imperial-pink': '#be185d', // Đỏ hồng cho Nữ
+                        'paper': '#fdfbf7', // Màu nền giấy cũ
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold': '0 4px 14px 0 rgba(212, 175, 55, 0.39)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f5f0e6;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .gold-border {
+            border: 2px solid #d4af37;
+            padding: 4px;
+            background-clip: content-box;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tùy chỉnh thanh scroll */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fdfbf7; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="w-full bg-imperial-red text-white py-6 shadow-lg border-b-4 border-imperial-gold relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-imperial-gold font-serif text-lg tracking-widest uppercase mb-1">Bí Quyết Hoàng Cung</h2>
+            <h1 class="text-3xl md:text-5xl font-serif font-bold uppercase gold-gradient-text drop-shadow-md">
+                Bảng Dự Đoán Sinh Con<br>Cung Đình Thanh
+            </h1>
+            <div class="mt-4 flex items-center justify-center space-x-4 text-imperial-gold opacity-80">
+                <i class="fa-solid fa-dragon text-2xl"></i>
+                <div class="h-px w-24 bg-imperial-gold"></div>
+                <i class="fa-solid fa-yin-yang text-2xl"></i>
+                <div class="h-px w-24 bg-imperial-gold"></div>
+                <i class="fa-solid fa-feather-pointed text-2xl"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-5xl mx-auto px-4 py-8">
+        
+        <!-- Hướng dẫn 3 bước -->
+        <section class="bg-paper rounded-2xl p-6 shadow-xl border border-yellow-200 mb-10">
+            <h3 class="text-xl font-serif font-bold text-center text-imperial-red mb-6">QUY TRÌNH 3 BƯỚC TRA CỨU CHÍNH XÁC</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Bước 1 -->
+                <div class="flex items-start space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex-shrink-0 w-12 h-12 bg-imperial-gold text-white rounded-full flex items-center justify-center font-bold text-xl shadow-md">1</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-imperial-red font-serif">Tính tuổi mụ của mẹ</h4>
+                        <p class="text-sm text-gray-600 mt-1">Lấy năm thụ thai trừ năm sinh của mẹ rồi cộng thêm 1 tuổi (tuổi âm lịch).</p>
+                    </div>
+                </div>
+                <!-- Bước 2 -->
+                <div class="flex items-start space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex-shrink-0 w-12 h-12 bg-imperial-gold text-white rounded-full flex items-center justify-center font-bold text-xl shadow-md">2</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-imperial-red font-serif">Xác định tháng thụ thai</h4>
+                        <p class="text-sm text-gray-600 mt-1">Sử dụng lịch âm để xác định chính xác tháng bắt đầu thụ thai.</p>
+                    </div>
+                </div>
+                <!-- Bước 3 -->
+                <div class="flex items-start space-x-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+                    <div class="flex-shrink-0 w-12 h-12 bg-imperial-gold text-white rounded-full flex items-center justify-center font-bold text-xl shadow-md">3</div>
+                    <div>
+                        <h4 class="font-bold text-lg text-imperial-red font-serif">Xem kết quả dự đoán</h4>
+                        <p class="text-sm text-gray-600 mt-1">Hệ thống sẽ tự động gióng điểm giao thoa giữa Tuổi Mụ và Tháng Thụ Thai.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Form Nhập liệu -->
+            <section class="bg-paper rounded-2xl shadow-xl border-2 border-imperial-gold p-2 relative">
+                <div class="border border-imperial-gold border-dashed rounded-xl p-6 h-full flex flex-col">
+                    <h3 class="text-2xl font-serif font-bold text-center text-imperial-red mb-6">Thông Tin Tra Cứu</h3>
+                    
+                    <form id="predictionForm" class="space-y-5 flex-grow">
+                        <!-- Năm sinh của mẹ -->
+                        <div>
+                            <label for="birthYear" class="block text-sm font-semibold text-gray-700 mb-1">Năm sinh của Mẹ (Dương lịch)</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-person-dress text-imperial-pink"></i>
+                                </div>
+                                <input type="number" id="birthYear" required placeholder="Ví dụ: 1995" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-imperial-gold focus:border-imperial-gold transition outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Năm thụ thai -->
+                        <div>
+                            <label for="conceptionYear" class="block text-sm font-semibold text-gray-700 mb-1">Năm bắt đầu thụ thai</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-calendar-days text-imperial-blue"></i>
+                                </div>
+                                <input type="number" id="conceptionYear" required placeholder="Ví dụ: 2024" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-imperial-gold focus:border-imperial-gold transition outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Tháng thụ thai Âm lịch -->
+                        <div>
+                            <label for="conceptionMonth" class="block text-sm font-semibold text-gray-700 mb-1">Tháng thụ thai (Âm lịch)</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-moon text-imperial-gold"></i>
+                                </div>
+                                <select id="conceptionMonth" required class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-imperial-gold focus:border-imperial-gold transition outline-none appearance-none bg-white">
+                                    <option value="" disabled selected>Chọn tháng âm lịch...</option>
+                                    <option value="1">Tháng 1</option>
+                                    <option value="2">Tháng 2</option>
+                                    <option value="3">Tháng 3</option>
+                                    <option value="4">Tháng 4</option>
+                                    <option value="5">Tháng 5</option>
+                                    <option value="6">Tháng 6</option>
+                                    <option value="7">Tháng 7</option>
+                                    <option value="8">Tháng 8</option>
+                                    <option value="9">Tháng 9</option>
+                                    <option value="10">Tháng 10</option>
+                                    <option value="11">Tháng 11</option>
+                                    <option value="12">Tháng 12</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                                    <i class="fa-solid fa-chevron-down text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thông báo lỗi -->
+                        <div id="errorMessage" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative text-sm" role="alert">
+                            <strong class="font-bold">Lưu ý!</strong>
+                            <span class="block sm:inline" id="errorText">Tuổi mụ của mẹ phải từ 18 đến 45 tuổi theo bảng Cung Đình.</span>
+                        </div>
+
+                        <button type="submit" class="w-full mt-4 bg-imperial-red hover:bg-red-800 text-white font-serif font-bold text-lg py-4 rounded-lg shadow-gold transition duration-300 transform hover:-translate-y-1">
+                            <i class="fa-solid fa-scroll mr-2"></i> XEM KẾT QUẢ DỰ ĐOÁN
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Box Hiển thị Kết quả -->
+            <section id="resultSection" class="bg-paper rounded-2xl shadow-xl border border-gray-200 p-6 flex flex-col items-center justify-center min-h-[400px] relative overflow-hidden hidden">
+                <!-- Watermark background -->
+                <i class="fa-solid fa-yin-yang absolute text-[200px] text-gray-100 z-0 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+                
+                <div class="relative z-10 w-full flex flex-col items-center text-center">
+                    <h3 class="text-xl font-serif text-gray-600 mb-6 uppercase tracking-wider">Kết Quả Tra Cứu</h3>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <div class="bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm">
+                            Tuổi mụ: <span id="resAge" class="font-bold text-imperial-red text-lg">...</span>
+                        </div>
+                        <div class="bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm text-sm">
+                            Tháng thụ thai (Âm): <span id="resMonth" class="font-bold text-imperial-red text-lg">...</span>
+                        </div>
+                    </div>
+
+                    <!-- Vùng hiển thị giới tính -->
+                    <div id="genderDisplay" class="w-full max-w-sm rounded-2xl p-8 shadow-lg transition-all duration-500 transform scale-95 border-4">
+                        <!-- Nội dung sẽ được render qua JS -->
+                    </div>
+                    
+                    <p class="mt-8 text-xs text-gray-400 max-w-xs mx-auto italic">
+                        *Lưu ý: Bảng dự đoán mang tính chất tham khảo theo văn hóa dân gian truyền thống, không mang tính khoa học y khoa tuyệt đối.
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 text-center py-6 mt-auto">
+        <p class="text-sm font-serif">© 2026 Ứng Dụng Tra Cứu Cung Đình Thanh. Dành cho mục đích giải trí và tham khảo.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /**
+         * DỮ LIỆU TRA CỨU CUNG ĐÌNH THANH
+         * Được trích xuất chính xác từ hình ảnh Bảng Dự Đoán.
+         * 'M' = Nam (Con trai), 'F' = Nữ (Con gái)
+         * Cấu trúc: predictionData[tuoiMu][thangAmLich - 1]
+         */
+        const predictionData = {
+            18: ['F', 'M', 'F', 'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M', 'M'],
+            19: ['M', 'F', 'M', 'F', 'F', 'M', 'M', 'M', 'M', 'F', 'F', 'F'],
+            20: ['F', 'M', 'F', 'M', 'M', 'M', 'M', 'M', 'F', 'F', 'M', 'M'],
+            21: ['M', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F'],
+            22: ['F', 'M', 'M', 'F', 'M', 'F', 'F', 'M', 'F', 'F', 'F', 'F'],
+            23: ['M', 'M', 'F', 'M', 'M', 'F', 'M', 'F', 'M', 'M', 'M', 'F'],
+            24: ['M', 'F', 'M', 'M', 'F', 'M', 'M', 'F', 'F', 'F', 'F', 'F'],
+            25: ['F', 'M', 'M', 'F', 'F', 'M', 'F', 'M', 'M', 'M', 'M', 'M'],
+            26: ['M', 'F', 'M', 'F', 'F', 'M', 'F', 'M', 'F', 'F', 'F', 'F'],
+            27: ['F', 'M', 'F', 'M', 'F', 'F', 'M', 'M', 'M', 'M', 'F', 'M'],
+            28: ['M', 'F', 'M', 'F', 'F', 'F', 'M', 'M', 'M', 'M', 'F', 'F'],
+            29: ['F', 'M', 'F', 'F', 'M', 'M', 'M', 'M', 'M', 'F', 'F', 'F'],
+            30: ['M', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'M', 'M'],
+            31: ['M', 'F', 'M', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'M'],
+            32: ['M', 'F', 'M', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'M'],
+            33: ['F', 'M', 'F', 'M', 'F', 'F', 'F', 'M', 'F', 'F', 'F', 'M'],
+            34: ['M', 'F', 'M', 'F', 'F', 'F', 'F', 'F', 'F', 'F', 'M', 'M'],
+            35: ['M', 'M', 'F', 'M', 'F', 'F', 'F', 'M', 'F', 'F', 'M', 'M'],
+            36: ['F', 'M', 'M', 'M', 'F', 'F', 'F', 'M', 'M', 'M', 'M', 'M'],
+            37: ['M', 'F', 'M', 'F', 'M', 'F', 'F', 'F', 'M', 'M', 'F', 'M'],
+            38: ['F', 'M', 'F', 'M', 'F', 'M', 'F', 'M', 'M', 'F', 'M', 'M'],
+            39: ['M', 'F', 'M', 'F', 'F', 'M', 'F', 'M', 'F', 'F', 'F', 'F'],
+            40: ['F', 'M', 'F', 'M', 'F', 'M', 'M', 'F', 'M', 'F', 'M', 'F'],
+            41: ['M', 'F', 'M', 'F', 'F', 'M', 'M', 'M', 'F', 'M', 'F', 'M'],
+            42: ['F', 'M', 'F', 'M', 'F', 'F', 'M', 'M', 'M', 'F', 'M', 'F'],
+            43: ['M', 'F', 'M', 'F', 'F', 'F', 'M', 'M', 'M', 'M', 'M', 'M'],
+            44: ['M', 'M', 'F', 'M', 'M', 'M', 'F', 'F', 'M', 'F', 'F', 'F'],
+            45: ['F', 'M', 'F', 'M', 'F', 'F', 'M', 'F', 'F', 'M', 'M', 'M']
+        };
+
+        // DOM Elements
+        const form = document.getElementById('predictionForm');
+        const errorBox = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const resultSection = document.getElementById('resultSection');
+        const resAge = document.getElementById('resAge');
+        const resMonth = document.getElementById('resMonth');
+        const genderDisplay = document.getElementById('genderDisplay');
+
+        // Lắng nghe sự kiện Submit Form
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Ngăn chặn load lại trang
+            
+            // Ẩn các thông báo cũ
+            errorBox.classList.add('hidden');
+            resultSection.classList.remove('fade-in');
+            resultSection.classList.add('hidden');
+
+            // Lấy dữ liệu từ input
+            const birthYear = parseInt(document.getElementById('birthYear').value);
+            const conceptionYear = parseInt(document.getElementById('conceptionYear').value);
+            const conceptionMonth = parseInt(document.getElementById('conceptionMonth').value);
+
+            // Kiểm tra tính hợp lệ cơ bản của năm
+            if (conceptionYear < birthYear) {
+                showError('Năm thụ thai không thể nhỏ hơn năm sinh của mẹ.');
+                return;
+            }
+
+            // Tính Tuổi Mụ = (Năm thụ thai - Năm sinh) + 1
+            const lunarAge = (conceptionYear - birthYear) + 1;
+
+            // Kiểm tra điều kiện tuổi (18 - 45) theo bảng cung đình
+            if (lunarAge < 18 || lunarAge > 45) {
+                showError(`Tuổi mụ của mẹ là ${lunarAge}. Bảng Cung Đình chỉ áp dụng cho tuổi từ 18 đến 45.`);
+                return;
+            }
+
+            // Tra cứu kết quả
+            // Mảng js bắt đầu từ index 0, nên tháng 1 tương ứng index 0
+            const resultCode = predictionData[lunarAge][conceptionMonth - 1];
+
+            // Hiển thị kết quả
+            renderResult(lunarAge, conceptionMonth, resultCode);
+        });
+
+        // Hàm hiển thị lỗi
+        function showError(msg) {
+            errorText.textContent = msg;
+            errorBox.classList.remove('hidden');
+        }
+
+        // Hàm Render Giao diện Kết quả
+        function renderResult(age, month, code) {
+            // Cập nhật text thông tin
+            resAge.textContent = `${age} tuổi`;
+            resMonth.textContent = `Tháng ${month}`;
+
+            // Xây dựng UI dựa trên giới tính
+            if (code === 'M') {
+                // NAM - RỒNG XANH
+                genderDisplay.className = 'w-full max-w-sm rounded-2xl p-8 shadow-lg transition-all duration-500 transform scale-100 border-4 border-imperial-blue bg-blue-50';
+                genderDisplay.innerHTML = `
+                    <div class="text-imperial-blue text-6xl mb-4 animate-bounce">
+                        <i class="fa-solid fa-dragon"></i>
+                    </div>
+                    <h2 class="text-4xl font-serif font-bold text-imperial-blue uppercase tracking-widest">Bé Trai</h2>
+                    <p class="mt-2 text-blue-800 font-medium text-lg">Quý tử rồng thiêng</p>
+                `;
+            } else {
+                // NỮ - PHƯỢNG HOÀNG ĐỎ HỒNG
+                genderDisplay.className = 'w-full max-w-sm rounded-2xl p-8 shadow-lg transition-all duration-500 transform scale-100 border-4 border-imperial-pink bg-pink-50';
+                genderDisplay.innerHTML = `
+                    <div class="text-imperial-pink text-6xl mb-4 animate-bounce">
+                        <i class="fa-solid fa-feather-pointed"></i> 
+                    </div>
+                    <h2 class="text-4xl font-serif font-bold text-imperial-pink uppercase tracking-widest">Bé Gái</h2>
+                    <p class="mt-2 text-pink-800 font-medium text-lg">Tiểu thư phượng hoàng</p>
+                `;
+            }
+
+            // Hiển thị section kết quả với hiệu ứng fade-in
+            resultSection.classList.remove('hidden');
+            // Hack nhỏ để trigger animation restart
+            void resultSection.offsetWidth; 
+            resultSection.classList.add('fade-in');
+            
+            // Scroll mượt xuống phần kết quả trên mobile
+            if(window.innerWidth < 1024) {
+                 setTimeout(() => {
+                    resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                 }, 100);
+            }
+        }
+    </script>
+</body>
+</html>
